@@ -1,0 +1,25 @@
+"""python3(Worst TC(O(2**n)))"""
+class Solution:
+    def minJumps(self, arr):
+        n = len(arr)
+        if n == 1:
+            return 0
+        if arr[0] == 0:
+            return -1
+        
+        def recursive_jump(index):
+            if index >= n - 1:  # If we reach or exceed the last index
+                return 0
+            if arr[index] == 0:  # If stuck at a zero, return a large number
+                return float('inf')
+
+            min_jumps = float('inf')
+            for step in range(1, arr[index] + 1):  # Explore all possible jumps
+                jumps = recursive_jump(index + step)
+                if jumps != float('inf'):
+                    min_jumps = min(min_jumps, jumps + 1)
+
+            return min_jumps
+        
+        result = recursive_jump(0)
+        return result if result != float('inf') else -1

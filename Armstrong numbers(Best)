@@ -1,0 +1,19 @@
+//c++(Best TC(O(1))
+#include <cmath>
+bool checkArmstrong(int n) {
+    // Best case: Single-digit numbers (0-9) are always Armstrong numbers
+    if (n >= 0 && n < 10) return true;  
+    int temp = n, sum = 0;
+    int count = (int)(log10(n) + 1);  // Count number of digits (O(log n))
+     while (n > 0) {
+        int digit = n % 10;
+// Compute digit^count using iterative multiplication (avoids pow overhead)
+        int power = 1;
+        for (int i = 0; i < count; i++) {
+            power *= digit;
+        }
+        sum += power;
+        n /= 10;
+    }
+    return (temp == sum);
+}

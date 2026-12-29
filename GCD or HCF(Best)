@@ -1,0 +1,19 @@
+//c++(Best TC(0(log(min(a,b)))))
+
+class Solution {
+public:
+    vector<int> lcmAndGcd(int a, int b) {
+        // Compute GCD using the iterative Euclidean algorithm
+        int x = a, y = b;
+        while (y != 0) {
+            x = x % y;
+            swap(x, y);
+        }
+        int gcd = x;
+
+        // Compute LCM using the formula: LCM(a, b) = (a / GCD) * b
+        long long lcm = (1LL * a / gcd) * b; // Prevents integer overflow
+
+        return {lcm, gcd}; // Return the result as a vector
+    }
+};

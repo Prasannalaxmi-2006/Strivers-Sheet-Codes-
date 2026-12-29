@@ -1,0 +1,15 @@
+//C++ (Two pointer implementation)
+class Solution {
+public:
+    int removeDuplicates(vector<int>& nums) {
+        if (nums.empty()) return 0; // Handle edge case
+        int i = 0; // Slow pointer (position for unique elements)
+        for (int j = 1; j < nums.size(); j++) { // Fast pointer scans the array
+            if (nums[j] != nums[i]) { // Found a new unique element
+                i++; // Move slow pointer
+                nums[i] = nums[j]; // Place the unique element in its position
+            }
+        }
+        return i + 1; // Return length of unique elements (0-based index + 1)
+    }
+};

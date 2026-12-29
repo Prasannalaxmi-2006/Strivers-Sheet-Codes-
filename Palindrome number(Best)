@@ -1,0 +1,24 @@
+//c++ (Best TC(O(1)))
+class Solution {
+public:
+    bool isPalindrome(int x) {
+        // Negative numbers and numbers ending in 0 (except 0 itself) are not palindromes.
+        if (x < 0 || (x % 10 == 0 && x != 0)) {
+            return false; // O(1) best case
+        }
+        
+        // Single-digit numbers are always palindromes (O(1) best case)
+        if (x >= 0 && x < 10) {
+            return true;
+        }
+
+        int reversedHalf = 0;
+        while (x > reversedHalf) {
+            reversedHalf = reversedHalf * 10 + x % 10;
+            x /= 10;
+        }
+
+        // Check if the first half matches the second half
+        return (x == reversedHalf || x == reversedHalf / 10);
+    }
+};

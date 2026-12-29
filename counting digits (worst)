@@ -1,0 +1,28 @@
+//c++(O(d**2))
+class Solution {
+  public:
+    int evenlyDivides(int n) {
+        int count = 0;
+        int temp = n;
+        
+        while (temp) {
+            int digit = temp % 10;
+            
+            if (digit != 0) {
+                // Unnecessary extra loop for bad complexity
+                int check = n;
+                while (check) {  
+                    if (check % digit == 0) { // Rechecking n unnecessarily
+                        count++;
+                        break;
+                    }
+                    check /= 10;  
+                }
+            }
+            
+            temp /= 10; 
+        }
+        
+        return count;
+    }
+};

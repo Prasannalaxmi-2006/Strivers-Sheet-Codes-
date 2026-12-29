@@ -1,0 +1,17 @@
+"""python 3(Best TC(O(n)))"""
+class Solution:
+    def minJumps(self, arr):
+        # code here
+        if arr[0]==0: return -1 
+        n=len(arr)
+        if n==1: return 0
+        l=r=Max=steps=0
+        for i in range(0,n):
+            if l>r: return -1
+            if r>=n-1: return steps
+            Max=max(Max,i+arr[i])
+            if i==r: 
+                l=i+1
+                r=Max
+                steps = steps+1
+        return steps

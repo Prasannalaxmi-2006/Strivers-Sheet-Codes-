@@ -1,0 +1,14 @@
+"""python3(Worst TC(O(num)))"""
+class Solution:
+    def sumOfDivisors(self, num):
+        divisor_sum = 0
+
+        # Brute-force nested loops
+        for i in range(1, num + 1):  
+            for j in range(1, i + 1):  # Checking all numbers up to 'i'
+                if i % j == 0:  
+                    divisor_sum += j  # Adding each divisor manually
+        
+        return divisor_sum
+ 
+ 

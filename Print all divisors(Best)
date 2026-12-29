@@ -1,0 +1,11 @@
+"""python3(Best TC(O(num)))"""
+class Solution:
+    def sumOfDivisors(self, num):
+        # Initialize a variable to store the sum of divisors
+        divisor_sum = 0
+# Iterate through numbers from 1 to num
+        for i in range(1, num + 1):
+            # Check how many times i divides num evenly and multiply by i
+            divisor_sum += (i * (num // i))
+# Return the sum of divisors
+        return divisor_sum

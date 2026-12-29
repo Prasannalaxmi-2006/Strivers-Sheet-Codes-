@@ -1,0 +1,22 @@
+ //c++(Optimal time complexity O(d))
+ class Solution {
+  public:
+    // Function to count the number of digits in n that evenly divide n
+    int evenlyDivides(int n) {
+        // code here
+        int cnt=0;
+        int copy = n;
+        while(n>0)
+        {
+            int rem = n%10;
+            if(rem!=0 && copy%rem ==0){
+            cnt = cnt +1;
+            }
+            n=n/10;
+        }
+        return cnt;
+    }
+    
+};
+
+
